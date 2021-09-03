@@ -24,3 +24,7 @@ C780 is a module that converts HDMI into CSI-2 video & I2S audio. It has two ver
 * Install:6 x M2.5
 * Power supply:3.3V
 * Weight: 9g
+
+## Supported hardware versions
+* C780A supports raspberry pi zero, 3a, 3b, 3b +, 4b, CM3 and CM4;
+* C780B supports raspberry pi CM3 and CM4
