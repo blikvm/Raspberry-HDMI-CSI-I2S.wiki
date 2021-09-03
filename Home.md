@@ -1,4 +1,3 @@
-## Welcome to the Raspberry-HDMI-CSI-I2C wiki!
 ### **Module introduction**
 C780 is a module that converts HDMI into CSI-2 video & I2S audio. It has two versions: C780A(15pin,CSI-2 2 channel) and C780B(22pin,CSI-2 4 channel).
 
