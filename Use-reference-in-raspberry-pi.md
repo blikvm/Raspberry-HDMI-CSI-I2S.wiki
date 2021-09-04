@@ -47,3 +47,30 @@ If the file allocated to CMA is less than 96MB, edit /boot/config.txt and add.
 `Dtoverlay = tc358743 audio`   
 * 4 Restart raspberry pi. If all goes well, you should get a /dev/video0 device. Using "arecord - L" will tell you whether the sound card of tc358743 is loaded correctly
 ## gstreamer
+* 1 The raspberry pi driver hands over all controls to the user or the user's application. By default, EDID is not loaded on the chip so that it can tell which resolutions the HDMI source supports. If you do not have an EDID file, you can create the file edid.txt and copy the following contents to edid.txt.
+00ffffffffffff005262888800888888  
+1c150103800000780aEE91A3544C9926  
+0F505400000001010101010101010101  
+010101010101011d007251d01e206e28  
+5500c48e2100001e8c0ad08a20e02d10  
+103e9600138e2100001e000000fc0054  
+6f73686962612d4832430a20000000FD  
+003b3d0f2e0f1e0a2020202020200100  
+020321434e041303021211012021a23c  
+3d3e1f2309070766030c00300080E300  
+7F8c0ad08a20e02d10103e9600c48e21  
+0000188c0ad08a20e02d10103e960013  
+8e210000188c0aa01451f01600267c43  
+00138e21000098000000000000000000  
+00000000000000000000000000000000  
+00000000000000000000000000000000  
+Then use the following command to push it to the device.
+`v4l2-ctl --set-edid=file=edid.txt --fix-edid-checksums`  
+* 2 The driver will not automatically switch to the detected resolution. Use the command to view the currently entered resolution
+`v4l2-ctl --query-dv-timings`  
+* 3 Use the following command to set the.
+`v4l2-ctl --set-dv-bt-timings query`  
+* 4 Save video and sound using GStreamer  
+  `gst-launch-1.0 v4l2src io-mode=5 ! video/x-raw, format=UYVY, framerate=25/1 ! v4l2h264enc output-io-mode=4 ! video/x-h264,profile=high ! h264parse ! queue ! matroskamux name=mux ! filesink location=foo.mkv alsasrc device=hw:1 ! audio/x-raw,rate=48000,channels=2 ! audioconvert ! avenc_aac bitrate=48000 ! aacparse ! queue ! mux.`  
+* 5 If the video and audio are well connected, you will get a playable video foo.kmv under the path of running the above command. If the input video source has sound, you will hear the corresponding sound. Note that the GST command version tested here is below 1.18. If your GStreamer is 1.18 or above, you can try the following test statement. In addition, alsasrc device = HW: 1 represents the sound card of tc358743. You can use "arecord - L" to query.
+`gst-launch-1.0 -vvv v4l2src ! "video/x-raw,framerate=30/1,format=UYVY" ! v4l2h264enc extra-controls="controls,h264_profile=4,h264_level=13,video_bitrate=256000;" ! "video/x-h264,profile=high, level=(string)4.2" ! h264parse ! queue ! matroskamux name=mux ! filesink location=foo.mkv alsasrc device=hw:1 ! audio/x-raw,rate=48000,channels=2 ! audioconvert ! avenc_aac bitrate=48000 ! aacparse ! queue ! mux.`
