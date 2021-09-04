@@ -34,5 +34,16 @@ Give several specific examples:
 `raspivid -t 5000 -o - > my_ file.h264`       
 
 ## Drive configuration
-
+* 1 Edit /boot/config.txt and add the line to the end of the file.
+`dtoverlay=tc358743`  
+If four CSI-2 channels are used to correctly connect C780B to CM3 or CM4 computing module hardware, the following code needs to be added.
+`dtoverlay=tc358743,4lane=1`  
+* 2 Use "dmesg | grep CMA" to check the amount of memory allocated to the CMA heap.
+`pi@raspberrypi:~ $ dmesg | grep cma`  
+`[ 0.000000] cma: Reserved 256 MiB at 0x000000001ec00000`  
+If the file allocated to CMA is less than 96MB, edit /boot/config.txt and add.
+`dtoverlay=cma,cma-128`  
+* 3 Both C780A and A780B support capturing stereo audio from HDMI signal source. Edit /boot/config.txt and add the following code to create audio devices.
+`Dtoverlay = tc358743 audio`   
+* 4 Restart raspberry pi. If all goes well, you should get a /dev/video0 device. Using "arecord - L" will tell you whether the sound card of tc358743 is loaded correctly
 ## gstreamer
