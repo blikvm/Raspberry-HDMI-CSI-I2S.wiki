@@ -14,10 +14,22 @@ The top view of C780B is shown in Figure. The interfaces include standard HDMI i
 
 ![2-4](https://github.com/ThomasVon2021/Raspberry-HDMI-CSI-I2C/blob/main/images/2-4.png)
 
-The interfaces of C780A and C780B are shown in Figure
+## Connection reference
+As shown in Figure, the use connection of C780A and C780B are shown respectively.The interfaces of C780A and C780B are shown in Figure
 * J2: Fpc15p the CSI-2 interface definition of C780A
 * J3: Fpc22p is the CSI-2 interface definition of C780B
 * J4: Header 5x1 is the interface of other pins 
 * J5: GH1.25-5p is the I2S audio interface
 
 ![2-5](https://github.com/ThomasVon2021/Raspberry-HDMI-CSI-I2C/blob/main/images/2-5.png)
+
+## 
+As shown in Figure, the use connection of C780A and C780B are shown respectively.
+
+![2-6](https://github.com/ThomasVon2021/Raspberry-HDMI-CSI-I2C/blob/main/images/2-6.png)
+
+![2-7](https://github.com/ThomasVon2021/Raspberry-HDMI-CSI-I2C/blob/main/images/2-7.png)
+
+The wiring of audio part is shown in Figure.
+
+![2-8](https://github.com/ThomasVon2021/Raspberry-HDMI-CSI-I2C/blob/main/images/2-8.png)
