@@ -3,6 +3,6 @@
 * C780 is designed to be broken, and the hole spacing before breaking can be perfectly installed with most series of raspberry pie, as shown in Figure 2.2.
 * C780 no installation direction requirements
 
-![Dimension drawing](https://github.com/ThomasVon2021/Raspberry-HDMI-CSI-I2C/blob/main/images/2-1.png)
+![Dimension drawing](https://github.com/ThomasVon2021/Raspberry-HDMI-CSI-I2C/blob/main/images/2-1.png#pic_cente)
 
 ![Installation diagram of C780A and raspberry pi zero](https://github.com/ThomasVon2021/Raspberry-HDMI-CSI-I2C/blob/main/images/2-2.png)
