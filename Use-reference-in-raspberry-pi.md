@@ -24,14 +24,14 @@ Raspistill function: run the camera at the specified time, and capture JPG pictu
 Use format:  
 `raspistill [options]`   
 Give several specific examples:  
-`#Take a picture after a delay of two seconds (in milliseconds) and save it as image.jpg.
-raspistill -t 2000 -o image.jpg                                     
-#Take a custom size photo.
-raspistill -t 2000 -o image.jpg -w 640 -h 480                       
-#Record a 5-second video clip (1080p25) using the default settings.
-raspivid -t 5000 -o video.h264                                      
-#Save to file a 5-second encoded camera stream image
-raspivid -t 5000 -o - > my_ file.h264`   
+`#Take a picture after a delay of two seconds (in milliseconds) and save it as image.jpg.  
+raspistill -t 2000 -o image.jpg                                       
+#Take a custom size photo.  
+raspistill -t 2000 -o image.jpg -w 640 -h 480                         
+#Record a 5-second video clip (1080p25) using the default settings.  
+raspivid -t 5000 -o video.h264                                        
+#Save to file a 5-second encoded camera stream image  
+raspivid -t 5000 -o - > my_ file.h264`     
 
 ## Drive configuration
 
