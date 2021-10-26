@@ -74,3 +74,9 @@ Then use the following command to push it to the device.
   `gst-launch-1.0 v4l2src io-mode=5 ! video/x-raw, format=UYVY, framerate=25/1 ! v4l2h264enc output-io-mode=4 ! video/x-h264,profile=high ! h264parse ! queue ! matroskamux name=mux ! filesink location=foo.mkv alsasrc device=hw:1 ! audio/x-raw,rate=48000,channels=2 ! audioconvert ! avenc_aac bitrate=48000 ! aacparse ! queue ! mux.`  
 * 5 If the video and audio are well connected, you will get a playable video foo.kmv under the path of running the above command. If the input video source has sound, you will hear the corresponding sound. Note that the GST command version tested here is below 1.18. If your GStreamer is 1.18 or above, you can try the following test statement. In addition, alsasrc device = HW: 1 represents the sound card of tc358743. You can use "arecord - L" to query.   
 `gst-launch-1.0 -vvv v4l2src ! "video/x-raw,framerate=30/1,format=UYVY" ! v4l2h264enc extra-controls="controls,h264_profile=4,h264_level=13,video_bitrate=256000;" ! "video/x-h264,profile=high, level=(string)4.2" ! h264parse ! queue ! matroskamux name=mux ! filesink location=foo.mkv alsasrc device=hw:1 ! audio/x-raw,rate=48000,channels=2 ! audioconvert ! avenc_aac bitrate=48000 ! aacparse ! queue ! mux.`
+
+## Remove the restriction of raspberry pie 1080p30fps & test image
+As of October 11, 2021, raspberry pi official website image cannot call input above 1080p30fps. Here is a compiled kernel image that can be used for testing. Download the following three files：
+https://mgk9cjip0o.feishu.cn/file/boxcn4OeYZ6pwf0oP89PNNSdRql
+https://mgk9cjip0o.feishu.cn/file/boxcnQzakN6cuMvErk23bXoPtRc
+https://mgk9cjip0o.feishu.cn/file/boxcnyAu7xOLBhjc40lVeR7Wozf
